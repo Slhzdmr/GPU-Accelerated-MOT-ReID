@@ -13,7 +13,7 @@ class VisionEngine:
 
     def _get_reid_model(self):
         model = models.resnet18(weights="DEFAULT")
-        model.fc == nn.Identity() #we need the embeddings
+        model.fc = nn.Identity() #we need the embeddings
         model = model.to(self.device)
         model.eval()
         return model
